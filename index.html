@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معرض أعمالي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* شريط التنقل */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* القسم الرئيسي (Hero) */
+    .hero {
+      max-width: 1100px;
+      margin: auto;
+      padding: 6rem 1.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--primary);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* الأقسام العامة */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    /* قسم الأعمال (Portfolio) */
+    .filter-btns {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #1e293b, #0ea5e933);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    .project-tag {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .project-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* قسم المهارات */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* قسم التواصل */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .contact-box h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 4rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <nav>
+      <a href="#" class="logo">إسلام.</a>
+      <ul class="nav-links">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#projects">أعمالي</a></li>
+        <li><a href="#skills">مهاراتي</a></li>
+        <li><a href="#contact">تواصل معي</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <section id="home" class="hero">
+    <span class="badge">متاح للمشاريع الجديدة</span>
+    <h1>أهلاً، أنا <span>إسلام</span><br>أصمم وأبني تجارب رقمية مميزة</h1>
+    <p>
+      مرحباً بك في معرض أعمالي. هنا أشاركك أبرز المشاريع التي قمت بإنجازها بشغف وإتقان لتحويل الأفكار إلى واقع ملموس.
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">تصفح أعمالي</a>
+      <a href="#contact" class="btn btn-outline">تواصل معي</a>
+    </div>
+  </section>
+
+  <!-- قسم الأعمال -->
+  <section id="projects">
+    <div class="section-title">
+      <h2>أبرز الأعمال</h2>
+      <p>مجموعة مختارة من أحدث مشاريعي</p>
+    </div>
+
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">الكل</button>
+      <button class="filter-btn" onclick="filterProjects('design', this)">تصميم</button>
+      <button class="filter-btn" onclick="filterProjects('web', this)">تطوير ويب</button>
+      <button class="filter-btn" onclick="filterProjects('branding', this)">هوية بصرية</button>
+    </div>
+
+    <div class="projects-grid">
+      <!-- مشروع 1 -->
+      <div class="project-card" data-category="design">
+        <div class="project-img">صورة المشروع 1</div>
+        <div class="project-content">
+          <span class="project-tag">تصميم</span>
+          <h3>اسم المشروع الأول</h3>
+          <p>وصف مختصر يوضح فكرة المشروع، الهدف منه، والأدوات المستخدمة في تنفيذه.</p>
+          <a href="#" class="project-link">عرض التفاصيل ←</a>
+        </div>
+      </div>
+
+      <!-- مشروع 2 -->
+      <div class="project-card" data-category="web">
+        <div class="project-img">صورة المشروع 2</div>
+        <div class="project-content">
+          <span class="project-tag">تطوير ويب</span>
+          <h3>اسم المشروع الثاني</h3>
+          <p>وصف مختصر يوضح فكرة المشروع، الهدف منه، والأدوات المستخدمة في تنفيذه.</p>
+          <a href="#" class="project-link">عرض التفاصيل ←</a>
+        </div>
+      </div>
+
+      <!-- مشروع 3 -->
+      <div class="project-card" data-category="branding">
+        <div class="project-img">صورة المشروع 3</div>
+        <div class="project-content">
+          <span class="project-tag">هوية بصرية</span>
+          <h3>اسم المشروع الثالث</h3>
+          <p>وصف مختصر يوضح فكرة المشروع، الهدف منه، والأدوات المستخدمة في تنفيذه.</p>
+          <a href="#" class="project-link">عرض التفاصيل ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المهارات -->
+  <section id="skills">
+    <div class="section-title">
+      <h2>مهاراتي وخبراتي</h2>
+      <p>الأدوات والمجالات التي أعمل بها</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>التصميم الإبداعي</h3>
+        <p>تصميم واجهات المستخدم، المنشورات، والعروض التقديمية الاحترافية.</p>
+      </div>
+      <div class="skill-card">
+        <h3>تطوير المواقع</h3>
+        <p>بناء مواقع سريعة ومتجاوبة مع جميع الشاشات والأجهزة.</p>
+      </div>
+      <div class="skill-card">
+        <h3>الهوية البصرية</h3>
+        <p>ابتكار شعارات وألوان وخطوط تعبر عن شخصية العلامة التجارية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التواصل -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2>هل لديك مشروع في بالك؟</h2>
+      <p>يسعدني التعاون معك وتحويل فكرتك إلى عمل مميز. تواصل معي مباشرة عبر البريد أو منصات التواصل.</p>
+      <a href="mailto:your-email@example.com" class="btn btn-primary">راسلني عبر البريد</a>
+      <div class="social-links">
+        <a href="#">إنستغرام</a>
+        <a href="#">لينكدإن</a>
+        <a href="#">بيهانس</a>
+        <a href="#">واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 جميع الحقوق محفوظة لـ إسلام.</p>
+  </footer>
+
+  <!-- كود تصفية المشاريع -->
+  <script>
+    function filterProjects(category, btn) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
